@@ -1,43 +1,167 @@
 <!DOCTYPE html> <!--申明是html5的文档-->
-<html>
+<html lang="zh-CN">
     <head>
-        <title>古诗词网站</title> <!--游览器标签-->
+        <meta charset="utf-8">
+        <meta name="author" content="zhangsan">
+        <meta name="keywords"content="古诗，诗词，历史，文化">
+        <title>古诗词网站</title>
+        <link href="CSS/style.css" rel="stylesheet" type="text/css" />
+        <link href="CSS/indexstyle.css" rel="stylesheet" type="text/css" />
+
+        <style>
+            header{
+                background-color:#949fe8;
+                position:relative;   /*先定位祖先元素，相对位置*/
+            }
+            header p{
+                width:200px;
+                position:absolute;   /*基于祖先元素，绝对位置*/
+                left:20px;
+                top:20px;
+            }
+            /* 顶部横幅右上角的登入/注册 */
+            header p.login-link{
+                left:auto;
+                right:20px;
+                top:20px;
+                text-align:right;
+            }
+            header p.login-link a{
+                color:#fff;
+                text-decoration:none;
+                background-color:rgba(0,0,0,0.35);
+                padding:6px 14px;
+                border-radius:14px;
+            }
+            /* 主导航：首页/唐诗/宋词/元曲 横排，搜索框靠右 */
+            nav{ display:flex; align-items:center; flex-wrap:wrap; gap:12px;
+                 padding:8px 20px; background-color:#f0eef8; }
+            nav > header{ background-color:transparent; }
+            nav ul{ display:flex; list-style:none; margin:0; padding:0; gap:6px; }
+            nav ul li{ margin:0; padding:0; }
+            nav ul li a{ display:inline-block; padding:6px 14px; color:#333;
+                         text-decoration:none; border-radius:14px; }
+            nav ul li a:hover{ background-color:#949fe8; color:#fff; }
+            nav form{ margin:0 0 0 auto; padding:0; }
+            nav form input[type="text"]{ padding:5px 10px; border:1px solid #ccc;
+                         border-radius:14px; }
+            nav form button{ margin:0 0 0 6px; padding:5px 14px; border:none;
+                         border-radius:14px; background-color:#949fe8; color:#fff; cursor:pointer; }
+            /* 评论区（超紧凑版） */
+            .comment-section{
+                max-width:320px;
+                margin:10px auto;
+                text-align:left;
+                background-color:#fdf6f6;
+                border:1px solid #e3cccc;
+                border-radius:6px;
+                padding:8px 10px;
+                font-size:12px;
+            }
+            .comment-section h2{
+                margin:0 0 6px;
+                font-size:13px;
+                color:#6b4a4a;
+                border-bottom:1px solid #e3cccc;
+                padding-bottom:4px;
+            }
+            .comment-form input[type="text"]{
+                padding:4px 6px;
+                border:1px solid #ccc;
+                border-radius:4px;
+                margin-right:4px;
+                width:100px;
+                font-size:12px;
+            }
+            .comment-form textarea{
+                width:100%;
+                height:34px;
+                padding:4px 6px;
+                border:1px solid #ccc;
+                border-radius:4px;
+                margin:5px 0;
+                box-sizing:border-box;
+                resize:vertical;
+                font-size:12px;
+            }
+            .comment-form button{
+                background-color:#949fe8;
+                color:#fff;
+                border:none;
+                padding:4px 10px;
+                border-radius:10px;
+                cursor:pointer;
+                font-size:12px;
+            }
+            .comment-form button:hover{ background-color:#7b87d6; }
+            .comment-list{ margin-top:6px; }
+            .comment-item{
+                background-color:#fff;
+                border:1px solid #eee;
+                border-radius:5px;
+                padding:4px 8px;
+                margin-bottom:5px;
+                font-size:12px;
+            }
+            .comment-meta{ font-size:10px; color:#999; margin-bottom:2px; }
+            .comment-name{ font-weight:bold; color:#6b4a4a; }
+            .comment-text{ color:#333; line-height:1.4; }
+            .comment-empty{ color:#999; font-size:11px; text-align:center; padding:6px; }
+        </style>
     </head>
     <body>
         <header>
             <img src="images/jiet.jpg.png" alt="网站顶部图片">
+            <p class="login-link"><a href="longing.html">登入/注册</a></p>
         </header>
-        <div align="center">
-            <nav aria-label="主导航">
-                <a href="tangshi.html">首页</a>
-                <a href="tangshi.html" target="_self">唐诗</a>
-                <a href="tangshi.html" target="_self">宋词</a>
-                <a href="tangshi.html">元曲</a>
-            </nav>
+    <style>
+        .help-button{
+            position:fixed;
+            bottom:100px;
+            right:50px;
+            width:100px;
+            height:100px;
+            border: radius 50%;
+            background-color:transparent; 
+            background-image:url(assets/images/helper.png)
+        }       
+    </style>
+        <nav aria-label="主导航">
+            <header>
+                <img class="help-button" src="images/alzp.jpg" alt="al头像"class="ai">
+            </header>
+            <ul>
+                <li><a href="index.html">首页</a></li>
+                <li><a href="al.html">唐诗</a></li>
+                <li><a href="songci.html">宋词</a></li>
+                <li><a href="yuanqu.html">元曲</a></li>
+            </ul>
             <form action="#" method="get">
                 <input type="text" name="search" placeholder="请输入搜索内容">
                 <button type="submit">搜索</button>
-                </form>
+            </form>
+        </nav>
         <main align="center">
             <div id="content" style="background-color:#d2abab;height:100%;width:80%;float:left;" align="center">
-                <div id="daily" style="background-color:#eb2121;height:100%;width:100%;float:left;" align="center">
-                    <h1>x<sub>2</sub>+y<sup>2</sup>=z</h1>
-                    <h1>学古诗</h1>
+                <div id="daily" style="background-color:#f1bbbb;height:100%;width:100%;float:left;" align="center">
+                    <h1>每日学古诗</h1>
                     <h2>《春晓》</h2>
-                    <h3>孟浩然</h3>
-                    <p>春眠不觉晓,处处闻笛鸟.<br/>夜来风雨声,花落知多少.</p>
+                    <h3>［唐］孟浩然</h3>
+                    <p>春眠不觉晓，处处闻啼鸟。<br/>夜来风雨声，花落知多少。</p>
+                    <p>译文：春日睡得香甜，不知不觉天已破晓，到处都能听见鸟儿的啼鸣。想起昨夜的风雨声，不知有多少花儿被吹落了。</p>
 
                     <h2>《咏鹅》</h2>
-                    <h3>骆宾王<small><sup>[2]</sup></small></h3>
-                    <p>鹅鹅鹅，曲项向天歌。<br/>白毛浮绿水，红掌拨清波。<sup>[1]</sup></p>
+                    <h3>［唐］骆宾王</h3>
+                    <p>鹅鹅鹅，曲项向天歌。<br/>白毛浮绿水，红掌拨清波。</p>
+                    <p>译文：鹅，鹅，鹅，弯着脖子向天欢歌。白色的羽毛浮在绿水上，红色的脚掌拨动着清清的水波。</p>
                     <hr width="30%"/>
-                    <p>注释：<br/>1.这首诗描写了春天的景色和<strong>鸟鸣声</strong>。</p>
-                    <p>2.骆宾王是<b>唐代</b>著名诗人，与王勃、杨炯、卢照邻并称“<i>初唐四杰</i>”。</p>
-                    <p>3.这首诗描写了鹅的形态和动作，表达了作者对鹅的喜爱之情。</p>
+                    <p>注释与赏析：<br/>1.《春晓》描写了春日清晨的景色和<strong>鸟鸣声</strong>，抒发了诗人对春天的喜爱与惜春之情。</p>
+                    <p>2.骆宾王是<b>唐代</b>著名诗人，与王勃、杨炯、卢照邻并称“<i>初唐四杰</i>”。《咏鹅》是他七岁时的作品。</p>
+                    <p>3.《咏鹅》以简洁生动的语言描绘鹅的形态和动作，色彩鲜明，充满童趣，表达了作者对鹅的喜爱之情。</p>
                 </div>
                 <div id="bibei" style="background-color:#f38b8b;height:280px;width:100%;float:left;" align="center">
                     <table>
-                        <caption>古诗必背50首</caption>
+                        <caption>古诗必背（节选）</caption>
                         <tr>
                             <th>古诗名</th>
                             <th>作者</th>
@@ -46,15 +170,39 @@
                         </tr>
                         <tr>
                             <td>《春晓》</td>
-                            <td>杜牧</td>
-                            <td>[唐]</td>
-                            <td>⭐</td>
+                            <td>孟浩然</td>
+                            <td>［唐］</td>
+                            <td>⭐⭐⭐⭐⭐</td>
                         </tr>
                         <tr>
                             <td>《咏鹅》</td>
-                            <td>杜牧</td>
-                            <td>[唐]</td>
-                            <td>⭐⭐⭐</td>
+                            <td>骆宾王</td>
+                            <td>［唐］</td>
+                            <td>⭐⭐⭐⭐</td>
+                        </tr>
+                        <tr>
+                            <td>《静夜思》</td>
+                            <td>李白</td>
+                            <td>［唐］</td>
+                            <td>⭐⭐⭐⭐⭐</td>
+                        </tr>
+                        <tr>
+                            <td>《登鹳雀楼》</td>
+                            <td>王之涣</td>
+                            <td>［唐］</td>
+                            <td>⭐⭐⭐⭐</td>
+                        </tr>
+                        <tr>
+                            <td>《相思》</td>
+                            <td>王维</td>
+                            <td>［唐］</td>
+                            <td>⭐⭐⭐⭐</td>
+                        </tr>
+                        <tr>
+                            <td>《望月怀远》</td>
+                            <td>张九龄</td>
+                            <td>［唐］</td>
+                            <td>⭐⭐⭐⭐</td>
                         </tr>
                     </table>
                 </div>
@@ -100,8 +248,77 @@
             <button>点赞</button>
             <button>转发</button>
             <button>收藏</button>
+
+            <!-- 评论区 -->
+            <section class="comment-section" aria-label="评论区">
+                <h2>评论区</h2>
+                <form class="comment-form" id="commentForm">
+                    <input type="text" id="commentName" placeholder="你的昵称" maxlength="20" required>
+                    <button type="submit">发表评论</button><br>
+                    <textarea id="commentText" placeholder="说点什么吧……" maxlength="300" required></textarea>
+                </form>
+                <div class="comment-list" id="commentList"></div>
+            </section>
+
             <!--段落标签-->
             <p>联系方式：180*****************<br>地址：遂宁工程职业学院</p>
         </footer>
+        <script>
+            (function(){
+                var KEY = 'gushi_comments';
+                var form = document.getElementById('commentForm');
+                var nameInput = document.getElementById('commentName');
+                var textInput = document.getElementById('commentText');
+                var list = document.getElementById('commentList');
+                if(!form || !list){ return; }
+
+                function load(){
+                    try { return JSON.parse(localStorage.getItem(KEY)) || []; }
+                    catch(e){ return []; }
+                }
+                function save(data){
+                    try { localStorage.setItem(KEY, JSON.stringify(data)); } catch(e){}
+                }
+                function render(){
+                    var data = load();
+                    if(data.length === 0){
+                        list.innerHTML = '<p class="comment-empty">还没有评论，来说两句吧～</p>';
+                        return;
+                    }
+                    list.innerHTML = '';
+                    data.forEach(function(c){
+                        var item = document.createElement('div');
+                        item.className = 'comment-item';
+                        var meta = document.createElement('div');
+                        meta.className = 'comment-meta';
+                        var name = document.createElement('span');
+                        name.className = 'comment-name';
+                        name.textContent = c.name;
+                        var time = document.createElement('span');
+                        time.textContent = '  ' + c.time;
+                        meta.appendChild(name);
+                        meta.appendChild(time);
+                        var text = document.createElement('div');
+                        text.className = 'comment-text';
+                        text.textContent = c.text;
+                        item.appendChild(meta);
+                        item.appendChild(text);
+                        list.appendChild(item);
+                    });
+                }
+                form.addEventListener('submit', function(e){
+                    e.preventDefault();
+                    var name = nameInput.value.trim();
+                    var text = textInput.value.trim();
+                    if(!name || !text){ return; }
+                    var data = load();
+                    data.unshift({ name: name, text: text, time: new Date().toLocaleString('zh-CN') });
+                    save(data);
+                    textInput.value = '';
+                    render();
+                });
+                render();
+            })();
+        </script>
     </body>
 </html>
