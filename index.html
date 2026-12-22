@@ -1,324 +1,105 @@
-<!DOCTYPE html> <!--申明是html5的文档-->
+<!DOCTYPE html>
 <html lang="zh-CN">
-    <head>
-        <meta charset="utf-8">
-        <meta name="author" content="zhangsan">
-        <meta name="keywords"content="古诗，诗词，历史，文化">
-        <title>古诗词网站</title>
-        <link href="CSS/style.css" rel="stylesheet" type="text/css" />
-        <link href="CSS/indexstyle.css" rel="stylesheet" type="text/css" />
+<head>
+    <meta charset="utf-8">
+    <title>熊出没 · 首页</title>
+    <link href="CSS/site.css" rel="stylesheet" type="text/css">
+</head>
+<body>
+    <!-- 顶部横幅 -->
+    <header class="banner">
+        <p class="login-link"><a href="login.html">登入/注册</a></p>
+        <div>
+            <h1>🐻 熊出没 🐻</h1>
+            <p class="sub">保护森林 · 欢乐同行 —— 走进狗熊岭的故事</p>
+        </div>
+    </header>
 
-        <style>
-            header{
-                background-color:#949fe8;
-                position:relative;   /*先定位祖先元素，相对位置*/
-            }
-            header p{
-                width:200px;
-                position:absolute;   /*基于祖先元素，绝对位置*/
-                left:20px;
-                top:20px;
-            }
-            /* 顶部横幅右上角的登入/注册 */
-            header p.login-link{
-                left:auto;
-                right:20px;
-                top:20px;
-                text-align:right;
-            }
-            header p.login-link a{
-                color:#fff;
-                text-decoration:none;
-                background-color:rgba(0,0,0,0.35);
-                padding:6px 14px;
-                border-radius:14px;
-            }
-            /* 主导航：首页/唐诗/宋词/元曲 横排，搜索框靠右 */
-            nav{ display:flex; align-items:center; flex-wrap:wrap; gap:12px;
-                 padding:8px 20px; background-color:#f0eef8; }
-            nav > header{ background-color:transparent; }
-            nav ul{ display:flex; list-style:none; margin:0; padding:0; gap:6px; }
-            nav ul li{ margin:0; padding:0; }
-            nav ul li a{ display:inline-block; padding:6px 14px; color:#333;
-                         text-decoration:none; border-radius:14px; }
-            nav ul li a:hover{ background-color:#949fe8; color:#fff; }
-            nav form{ margin:0 0 0 auto; padding:0; }
-            nav form input[type="text"]{ padding:5px 10px; border:1px solid #ccc;
-                         border-radius:14px; }
-            nav form button{ margin:0 0 0 6px; padding:5px 14px; border:none;
-                         border-radius:14px; background-color:#949fe8; color:#fff; cursor:pointer; }
-            /* 评论区（超紧凑版） */
-            .comment-section{
-                max-width:320px;
-                margin:10px auto;
-                text-align:left;
-                background-color:#fdf6f6;
-                border:1px solid #e3cccc;
-                border-radius:6px;
-                padding:8px 10px;
-                font-size:12px;
-            }
-            .comment-section h2{
-                margin:0 0 6px;
-                font-size:13px;
-                color:#6b4a4a;
-                border-bottom:1px solid #e3cccc;
-                padding-bottom:4px;
-            }
-            .comment-form input[type="text"]{
-                padding:4px 6px;
-                border:1px solid #ccc;
-                border-radius:4px;
-                margin-right:4px;
-                width:100px;
-                font-size:12px;
-            }
-            .comment-form textarea{
-                width:100%;
-                height:34px;
-                padding:4px 6px;
-                border:1px solid #ccc;
-                border-radius:4px;
-                margin:5px 0;
-                box-sizing:border-box;
-                resize:vertical;
-                font-size:12px;
-            }
-            .comment-form button{
-                background-color:#949fe8;
-                color:#fff;
-                border:none;
-                padding:4px 10px;
-                border-radius:10px;
-                cursor:pointer;
-                font-size:12px;
-            }
-            .comment-form button:hover{ background-color:#7b87d6; }
-            .comment-list{ margin-top:6px; }
-            .comment-item{
-                background-color:#fff;
-                border:1px solid #eee;
-                border-radius:5px;
-                padding:4px 8px;
-                margin-bottom:5px;
-                font-size:12px;
-            }
-            .comment-meta{ font-size:10px; color:#999; margin-bottom:2px; }
-            .comment-name{ font-weight:bold; color:#6b4a4a; }
-            .comment-text{ color:#333; line-height:1.4; }
-            .comment-empty{ color:#999; font-size:11px; text-align:center; padding:6px; }
-        </style>
-    </head>
-    <body>
-        <header>
-            <img src="images/jiet.jpg.png" alt="网站顶部图片">
-            <p class="login-link"><a href="longing.html">登入/注册</a></p>
-        </header>
-    <style>
-        .help-button{
-            position:fixed;
-            bottom:100px;
-            right:50px;
-            width:100px;
-            height:100px;
-            border: radius 50%;
-            background-color:transparent; 
-            background-image:url(assets/images/helper.png)
-        }       
-    </style>
-        <nav aria-label="主导航">
-            <header>
-                <img class="help-button" src="images/alzp.jpg" alt="al头像"class="ai">
-            </header>
-            <ul>
-                <li><a href="index.html">首页</a></li>
-                <li><a href="al.html">唐诗</a></li>
-                <li><a href="songci.html">宋词</a></li>
-                <li><a href="yuanqu.html">元曲</a></li>
-            </ul>
-            <form action="#" method="get">
-                <input type="text" name="search" placeholder="请输入搜索内容">
-                <button type="submit">搜索</button>
-            </form>
-        </nav>
-        <main align="center">
-            <div id="content" style="background-color:#d2abab;height:100%;width:80%;float:left;" align="center">
-                <div id="daily" style="background-color:#f1bbbb;height:100%;width:100%;float:left;" align="center">
-                    <h1>每日学古诗</h1>
-                    <h2>《春晓》</h2>
-                    <h3>［唐］孟浩然</h3>
-                    <p>春眠不觉晓，处处闻啼鸟。<br/>夜来风雨声，花落知多少。</p>
-                    <p>译文：春日睡得香甜，不知不觉天已破晓，到处都能听见鸟儿的啼鸣。想起昨夜的风雨声，不知有多少花儿被吹落了。</p>
+    <!-- 主导航 -->
+    <nav aria-label="主导航">
+        <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="characters.html">角色介绍</a></li>
+            <li><a href="stories.html">经典剧情</a></li>
+            <li><a href="movies.html">大电影</a></li>
+        </ul>
+        <form id="searchForm">
+            <input type="text" id="searchInput" placeholder="搜索角色、剧情…">
+            <button type="submit">搜索</button>
+        </form>
+    </nav>
 
-                    <h2>《咏鹅》</h2>
-                    <h3>［唐］骆宾王</h3>
-                    <p>鹅鹅鹅，曲项向天歌。<br/>白毛浮绿水，红掌拨清波。</p>
-                    <p>译文：鹅，鹅，鹅，弯着脖子向天欢歌。白色的羽毛浮在绿水上，红色的脚掌拨动着清清的水波。</p>
-                    <hr width="30%"/>
-                    <p>注释与赏析：<br/>1.《春晓》描写了春日清晨的景色和<strong>鸟鸣声</strong>，抒发了诗人对春天的喜爱与惜春之情。</p>
-                    <p>2.骆宾王是<b>唐代</b>著名诗人，与王勃、杨炯、卢照邻并称“<i>初唐四杰</i>”。《咏鹅》是他七岁时的作品。</p>
-                    <p>3.《咏鹅》以简洁生动的语言描绘鹅的形态和动作，色彩鲜明，充满童趣，表达了作者对鹅的喜爱之情。</p>
-                </div>
-                <div id="bibei" style="background-color:#f38b8b;height:280px;width:100%;float:left;" align="center">
-                    <table>
-                        <caption>古诗必背（节选）</caption>
-                        <tr>
-                            <th>古诗名</th>
-                            <th>作者</th>
-                            <th>朝代</th>
-                            <th>推荐指数</th>
-                        </tr>
-                        <tr>
-                            <td>《春晓》</td>
-                            <td>孟浩然</td>
-                            <td>［唐］</td>
-                            <td>⭐⭐⭐⭐⭐</td>
-                        </tr>
-                        <tr>
-                            <td>《咏鹅》</td>
-                            <td>骆宾王</td>
-                            <td>［唐］</td>
-                            <td>⭐⭐⭐⭐</td>
-                        </tr>
-                        <tr>
-                            <td>《静夜思》</td>
-                            <td>李白</td>
-                            <td>［唐］</td>
-                            <td>⭐⭐⭐⭐⭐</td>
-                        </tr>
-                        <tr>
-                            <td>《登鹳雀楼》</td>
-                            <td>王之涣</td>
-                            <td>［唐］</td>
-                            <td>⭐⭐⭐⭐</td>
-                        </tr>
-                        <tr>
-                            <td>《相思》</td>
-                            <td>王维</td>
-                            <td>［唐］</td>
-                            <td>⭐⭐⭐⭐</td>
-                        </tr>
-                        <tr>
-                            <td>《望月怀远》</td>
-                            <td>张九龄</td>
-                            <td>［唐］</td>
-                            <td>⭐⭐⭐⭐</td>
-                        </tr>
-                    </table>
-                </div>
-            </div>
-            <div  id="menu" style="background-color:#b9a12b;height:100%;width:20%;float:left;" align="center"> 
-              
-                <h1>古诗词分类</h1>
-                <ul>
-                    <li>写花
-                        <ul>
-                            <li>春天
-                                <ul>
-                                    <li>菜花 </li>
-                                    <li>野花</li>
-                                </ul>
-                            </li>
-                        </ul>
-                    </li>
-                    <li>写鸟</li>
-                    <a href="tangs.html"><li>写景</li></a>
-                    <li>写人</li>
-                <ol type="1" start="20">
-                    <li>先秦</li>
-                    <li>两汉</li>
-                    <li>魏晋</li>
-                    <li>南北朝</li>
-                    <li>隋唐</li>
-                    <li>五代</li>
-                    <li>宋</li>
-                    <li>元</li>
-                    <li>明</li>
-                    <li>清</li>
-                </ol>
+    <!-- 主体两栏 -->
+    <div class="layout">
+        <div class="main-col">
+            <section class="panel">
+                <h1>欢迎来到狗熊岭</h1>
+                <p>《熊出没》讲述熊大、熊二两兄弟为保护森林家园，与伐木工光头强斗智斗勇的欢乐故事。这里有笑有泪，也有关于友情、勇气与环保的温暖启示。</p>
+                <p class="search-tip" id="searchTip"></p>
 
-                </ul>
-            </div>>
-        </main>
-        <footer align="center">
-             
-            <!--水平线标签-->
-            <hr/>
-            <!--按钮标签-->
-            <button>点赞</button>
-            <button>转发</button>
-            <button>收藏</button>
+                <figure class="hero-image">
+                    <img src="images/hero-family.png" alt="熊出没主要角色大合影">
+                    <figcaption>《熊出没》主要角色大合影</figcaption>
+                </figure>
 
-            <!-- 评论区 -->
-            <section class="comment-section" aria-label="评论区">
-                <h2>评论区</h2>
-                <form class="comment-form" id="commentForm">
-                    <input type="text" id="commentName" placeholder="你的昵称" maxlength="20" required>
-                    <button type="submit">发表评论</button><br>
-                    <textarea id="commentText" placeholder="说点什么吧……" maxlength="300" required></textarea>
-                </form>
-                <div class="comment-list" id="commentList"></div>
+                <h2>今日主角 · 熊大</h2>
+                <h3>狗熊岭的守护者</h3>
+                <p data-key="熊大 聪明 守护森林">熊大是熊二的哥哥，头脑聪明、遇事冷静，总能想出办法阻止光头强砍树，是森林里值得信赖的"智囊"。</p>
+
+                <h2>今日主角 · 熊二</h2>
+                <h3>憨厚可爱的力量担当</h3>
+                <p data-key="熊二 憨厚 力气 蜂蜜">熊二憨厚直率、贪吃爱睡，尤其钟爱蜂蜜。虽然常常闹笑话，但关键时刻力大无穷，和哥哥一起守护家园。</p>
+
+                <hr>
+                <h2>主要角色一览</h2>
+                <table>
+                    <tr><th>角色</th><th>身份</th><th>特点</th></tr>
+                    <tr data-key="熊大 哥哥 聪明"><td>熊大</td><td>森林守护者</td><td>机智冷静</td></tr>
+                    <tr data-key="熊二 弟弟 憨厚"><td>熊二</td><td>力量担当</td><td>憨厚贪吃</td></tr>
+                    <tr data-key="光头强 伐木工 导游"><td>光头强</td><td>伐木工／导游</td><td>聪明执着</td></tr>
+                    <tr data-key="蹦蹦 松鼠"><td>蹦蹦</td><td>松鼠</td><td>活泼机灵</td></tr>
+                    <tr data-key="萝卜头 地鼠"><td>萝卜头</td><td>地鼠</td><td>胆小可爱</td></tr>
+                </table>
             </section>
+        </div>
 
-            <!--段落标签-->
-            <p>联系方式：180*****************<br>地址：遂宁工程职业学院</p>
-        </footer>
-        <script>
-            (function(){
-                var KEY = 'gushi_comments';
-                var form = document.getElementById('commentForm');
-                var nameInput = document.getElementById('commentName');
-                var textInput = document.getElementById('commentText');
-                var list = document.getElementById('commentList');
-                if(!form || !list){ return; }
+        <aside class="side-col">
+            <section class="panel">
+                <h2>🐝 精彩分类</h2>
+                <ul>
+                    <li><a href="characters.html">角色介绍</a></li>
+                    <li><a href="stories.html">经典剧情</a></li>
+                    <li><a href="movies.html">大电影</a></li>
+                    <li>森林环保小知识</li>
+                    <li>经典台词</li>
+                </ul>
+            </section>
+            <section class="panel">
+                <h2>🌟 悄悄话</h2>
+                <p>搜索框可以筛选本页内容，试试输入"熊二"看看。</p>
+            </section>
+        </aside>
+    </div>
 
-                function load(){
-                    try { return JSON.parse(localStorage.getItem(KEY)) || []; }
-                    catch(e){ return []; }
-                }
-                function save(data){
-                    try { localStorage.setItem(KEY, JSON.stringify(data)); } catch(e){}
-                }
-                function render(){
-                    var data = load();
-                    if(data.length === 0){
-                        list.innerHTML = '<p class="comment-empty">还没有评论，来说两句吧～</p>';
-                        return;
-                    }
-                    list.innerHTML = '';
-                    data.forEach(function(c){
-                        var item = document.createElement('div');
-                        item.className = 'comment-item';
-                        var meta = document.createElement('div');
-                        meta.className = 'comment-meta';
-                        var name = document.createElement('span');
-                        name.className = 'comment-name';
-                        name.textContent = c.name;
-                        var time = document.createElement('span');
-                        time.textContent = '  ' + c.time;
-                        meta.appendChild(name);
-                        meta.appendChild(time);
-                        var text = document.createElement('div');
-                        text.className = 'comment-text';
-                        text.textContent = c.text;
-                        item.appendChild(meta);
-                        item.appendChild(text);
-                        list.appendChild(item);
-                    });
-                }
-                form.addEventListener('submit', function(e){
-                    e.preventDefault();
-                    var name = nameInput.value.trim();
-                    var text = textInput.value.trim();
-                    if(!name || !text){ return; }
-                    var data = load();
-                    data.unshift({ name: name, text: text, time: new Date().toLocaleString('zh-CN') });
-                    save(data);
-                    textInput.value = '';
-                    render();
-                });
-                render();
-            })();
-        </script>
-    </body>
+    <!-- 页脚 -->
+    <div class="actions">
+        <button type="button">点赞</button>
+        <button type="button">转发</button>
+        <button type="button">收藏</button>
+    </div>
+    <section class="comment-section" aria-label="评论区">
+        <h2>评论区</h2>
+        <form class="comment-form" id="commentForm">
+            <input type="text" id="commentName" placeholder="你的昵称" maxlength="20" required>
+            <button type="submit">发表评论</button><br>
+            <textarea id="commentText" placeholder="说点什么吧……" maxlength="300" required></textarea>
+        </form>
+        <div class="comment-list" id="commentList"></div>
+    </section>
+    <footer>
+        <hr>
+        <p>联系方式：180*****************<br>地址：遂宁工程职业学院</p>
+    </footer>
+    <script src="site.js"></script>
+</body>
 </html>
